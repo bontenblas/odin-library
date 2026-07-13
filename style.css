@@ -1,0 +1,34 @@
+#container {
+    background-color: pink;
+    height: 600px;
+    width: 100%;
+    display: grid;
+    align-items: center;
+    grid-template-rows: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr  1fr;
+}
+
+.card {
+    background-color: burlywood;
+    width: 250px;
+    height: 350px;
+    margin: 20px;
+    text-align: center;
+}
+
+.display-title {
+    font-size: 28px;
+}
+
+.display-author {
+    font-size: 20px;
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* #form-container {
+    background-color: brown;
+    display: inline-block;
+} */
