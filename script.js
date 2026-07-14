@@ -6,6 +6,10 @@ function Book(title, author, pages, read) {
     this.read = read;
 }
 
+Book.prototype.toggleRead = function() {
+    this.read = !this.read
+} 
+
 function addBookToLibrary(book) {
     myLibrary.push(book);
 }
@@ -17,8 +21,34 @@ function displayBooks() {
         const displayAuthor = document.createElement('p');
         const displayPages = document.createElement('p');
         const displayRead = document.createElement('p');
+        const delBook = document.createElement('button')
+        const changeRead = document.createElement('button')
+
+        delBook.addEventListener('click', ()=>{
+            for (j = 0; j < myLibrary.length; j++) {
+                if (myLibrary[j].id === card.dataset.bookId) {
+                    myLibrary.splice(j, 1)
+                    card.remove()
+                } 
+            }
+        })
+
+        changeRead.addEventListener('click', ()=> {
+           for (j = 0; j < myLibrary.length; j++) {
+                if (myLibrary[j].id === card.dataset.bookId) {
+                    myLibrary[j].toggleRead()
+                    if (myLibrary[j].read === true) {
+                        displayRead.textContent = 'Read'
+                    } else {
+                        displayRead.textContent = 'Not Read'
+                    }
+                } 
+            }
+        })
         
         card.classList.add('card')
+        card.dataset.bookId = myLibrary[i].id
+        delBook.classList.add('del-book')
         displayTitle.classList.add('display-title')
         displayAuthor.classList.add('display-author')
         displayPages.classList.add('display-pages')
@@ -27,9 +57,19 @@ function displayBooks() {
         displayTitle.textContent = myLibrary[i].title
         displayAuthor.textContent = myLibrary[i].author
         displayPages.textContent = myLibrary[i].pages
-        displayRead.textContent = myLibrary[i].read
+
+        if (myLibrary[i].read === true) {
+            displayRead.textContent = 'Read'
+        } else {
+            displayRead.textContent = 'Not Read'
+        }
+
+        delBook.textContent = 'Delete'
+        changeRead.textContent = 'Change Read Status'
         card.append(displayTitle, displayAuthor, displayPages, displayRead);
         container.append(card)
+        card.append(delBook)
+        card.append(changeRead)
     }
 }
 
@@ -56,12 +96,8 @@ bookForm.addEventListener('submit', (e) => {
     const getRead = inputRead.value.trim();
     const book = new Book(getTitle, getAuthor, getPages, getRead)
 
+    container.innerHTML = ''
     addBookToLibrary(book)
     displayBooks()
     bookDialog.close()
 })
-
-
-
-
-displayBooks()

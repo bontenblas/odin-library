@@ -29,10 +29,13 @@
                     <label id="pages-label" id="title-label" for="input-pages">Pages:</label>
                     <input type="text" id="input-pages" required>
                 </div>
-            
+
                 <div>
                     <label id="read-label" for="input-read">Read:</label>
-                    <input type="text" id="input-read" required>
+                    <select id="input-read">
+                        <option value="true">Read</option>
+                        <option value="false">Not Read</option>
+                    </select>
                 </div>
                 <button id="add-book" type="submit">Add</button>
             </form>
